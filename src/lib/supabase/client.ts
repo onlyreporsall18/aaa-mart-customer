@@ -1,0 +1,18 @@
+import { createBrowserClient } from "@supabase/ssr";
+
+/**
+ * Creates a Supabase client for Browser / Client Components.
+ * Uses public environment variables exposed to the browser bundle.
+ */
+export function createClient() {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!supabaseUrl || !supabaseKey) {
+    throw new Error(
+      "Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY in environment."
+    );
+  }
+
+  return createBrowserClient(supabaseUrl, supabaseKey);
+}
